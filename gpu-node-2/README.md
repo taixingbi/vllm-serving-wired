@@ -4,6 +4,9 @@ Run an OpenAI-compatible Mistral API server on an NVIDIA GPU (for example, an RT
 
 ## 1. Connect to the GPU server
 
+> **Wired administration (current):** use `ssh tb@10.10.10.2` from the Mac; SSH key login works without a password prompt. The `tb` user has restricted `sudo -n /usr/local/sbin/qs-inspect <approved-action>` access, plus `sudo -n /usr/local/sbin/qs-hygiene {status|plan|apply|revert}` for controlled X2 experiments. Other root commands still require a sudo password. For commands and safeguards see the [root README](../README.md#ssh-key-access-and-restricted-passwordless-sudo-2026-11-29). K3s has been uninstalled; it is not needed for these vLLM servers.
+
+
 From your local machine:
 
 ```bash
