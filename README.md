@@ -79,6 +79,48 @@ sudo nmcli con up "Wired connection 1"
 networksetup -setdhcp Ethernet
 ```
 
+## SSH key access and restricted passwordless sudo (2026-11-29)
+
+Both GPU nodes accept key-based SSH from the Mac over the dedicated wired network, without an interactive SSH password:
+
+```bash
+ssh -o BatchMode=yes tb@10.10.10.1 hostname  # gpu-node-1
+ssh -o BatchMode=yes tb@10.10.10.2 hostname  # gpu-node-2
+```
+
+SSH **password authentication remains enabled** on the servers (`PasswordAuthentication yes` as last audited). Key-based login working without a prompt does not mean password-based login has been disabled. Do not disable password authentication until key access and fallback recovery have been verified.
+
+The `tb` account also has an **installed, least-privilege passwordless sudo policy** on both nodes, as reported and tested on 2026-11-29. This is *not* unrestricted root access:
+
+| Host | Allowed noninteractive privileged commands | Installation test |
+|---|---|---|
+| gpu-node-1 (`10.10.10.1`) | `qs-inspect units\|firewall-counts\|docker-ps\|sshd-auth\|disk` | 27 passed, 0 failed |
+| gpu-node-2 (`10.10.10.2`) | Same `qs-inspect` commands; plus `qs-hygiene status\|plan\|apply\|revert` | 35 passed, 0 failed |
+
+The helpers are installed under `/usr/local/sbin/`, owned by root, and allowed through hash-pinned, exact-argument entries in `/etc/sudoers.d/quotashift-maint`. Arbitrary shells, `systemctl`, file deletion and `NOPASSWD: ALL` are **not** granted. Other privileged operations still require interactive sudo authentication.
+
+Examples, executed from the Mac:
+
+```bash
+# Read-only inspections (either node)
+ssh tb@10.10.10.1 'sudo -n /usr/local/sbin/qs-inspect units'
+ssh tb@10.10.10.2 'sudo -n /usr/local/sbin/qs-inspect docker-ps'
+
+# X2 experimental host hygiene (gpu-node-2 ONLY; changes maintenance-unit state)
+ssh tb@10.10.10.2 'sudo -n /usr/local/sbin/qs-hygiene status'
+ssh tb@10.10.10.2 'sudo -n /usr/local/sbin/qs-hygiene plan'
+ssh tb@10.10.10.2 'sudo -n /usr/local/sbin/qs-hygiene apply'
+ssh tb@10.10.10.2 'sudo -n /usr/local/sbin/qs-hygiene revert'
+```
+
+`qs-hygiene apply` temporarily stops a fixed list of 12 Ubuntu maintenance services/timers for controlled measurements; `revert` restores those it stopped. A reboot also restores normal unit startup. It does **not** stop vLLM, Docker, networking, SSH, NVIDIA services or GDM. Only use `apply` when the host is reserved for an experiment, and always verify/revert afterward. The policy has no hygiene permission on gpu-node-1.
+
+**K3s status:** the former K3s agents were permanently uninstalled from both GPU nodes; Docker, system containerd, NVIDIA drivers, model caches and user-managed vLLM remain independent. Do not use K3s commands in these deployment instructions.
+
+**Source of truth / rollback:** the reviewed sudo helpers, policies, installation, tests and rollback instructions live in [QuotaShift: infra/sudo/](https://github.com/taixingbi/quotashift-bench/tree/main/infra/sudo) and [INFRA_SUDO_POLICY.md](https://github.com/taixingbi/quotashift-bench/blob/main/docs/INFRA_SUDO_POLICY.md). To remove the policy, use that repository's audited rollback procedure with interactive sudo; do not assume the commands above give general root access.
+
+**QuotaShift X2 note:** both G0 model experiments run sequentially on **gpu-node-2**, with the frozen X2-A4 wired-transport overlay. This is separate from the default per-node serving examples in this repository. The frozen X2 qualification/stage confirmation still requires a real interactive `yes`; SSH key access and passwordless limited sudo do not bypass it.
+
 ## Security
 
 The vLLM servers (port `8000`) and GPU exporters (port `9835`) have no authentication. Keep them on these trusted local networks and never expose them to the internet.
