@@ -4,7 +4,7 @@ Run an OpenAI-compatible Qwen API server on an NVIDIA GPU (for example, an RTX 3
 
 ## 1. Connect to the GPU server
 
-> **Wired administration (current):** use `ssh tb@10.10.10.1` from the Mac; SSH key login works without a password prompt. The `tb` user has restricted `sudo -n /usr/local/sbin/qs-inspect <approved-action>` access. Other root commands still require a sudo password. For commands and safeguards see the [root README](../README.md#ssh-key-access-and-restricted-passwordless-sudo-2026-11-29). K3s has been uninstalled; it is not needed for these vLLM servers.
+> **Wired administration (current):** use `ssh tb@10.10.10.1` from the Mac; SSH key login works without a password prompt. The `tb` user has restricted `sudo -n /usr/local/sbin/qs-inspect <approved-action>` access. Other root commands still require a sudo password. For commands and safeguards see the [root README](../README.md#ssh-key-access-and-restricted-passwordless-sudo-2026-11-29).
 
 
 From your local machine:
