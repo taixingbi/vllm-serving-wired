@@ -115,8 +115,6 @@ ssh tb@10.10.10.2 'sudo -n /usr/local/sbin/qs-hygiene revert'
 
 `qs-hygiene apply` temporarily stops a fixed list of 12 Ubuntu maintenance services/timers for controlled measurements; `revert` restores those it stopped. A reboot also restores normal unit startup. It does **not** stop vLLM, Docker, networking, SSH, NVIDIA services or GDM. Only use `apply` when the host is reserved for an experiment, and always verify/revert afterward. The policy has no hygiene permission on gpu-node-1.
 
-**K3s status:** the former K3s agents were permanently uninstalled from both GPU nodes; Docker, system containerd, NVIDIA drivers, model caches and user-managed vLLM remain independent. Do not use K3s commands in these deployment instructions.
-
 **Source of truth / rollback:** the reviewed sudo helpers, policies, installation, tests and rollback instructions live in [QuotaShift: infra/sudo/](https://github.com/taixingbi/quotashift-bench/tree/main/infra/sudo) and [INFRA_SUDO_POLICY.md](https://github.com/taixingbi/quotashift-bench/blob/main/docs/INFRA_SUDO_POLICY.md). To remove the policy, use that repository's audited rollback procedure with interactive sudo; do not assume the commands above give general root access.
 
 **QuotaShift X2 note:** both G0 model experiments run sequentially on **gpu-node-2**, with the frozen X2-A4 wired-transport overlay. This is separate from the default per-node serving examples in this repository. The frozen X2 qualification/stage confirmation still requires a real interactive `yes`; SSH key access and passwordless limited sudo do not bypass it.
