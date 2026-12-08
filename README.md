@@ -5,7 +5,7 @@ Deployment guides for running OpenAI-compatible LLM API servers with vLLM on two
 | Folder | Server | Model | Wi-Fi LAN IP | Wired IP |
 |---|---|---|---|---|
 | [gpu-node-1/](gpu-node-1/) | `gpu-node-1` | `Qwen/Qwen2.5-7B-Instruct` | `192.168.86.173` | `10.10.10.1` |
-| [gpu-node-2/](gpu-node-2/) | `gpu-node-2` | `mistralai/Mistral-7B-Instruct-v0.3` | `192.168.86.176` | `10.10.10.2` |
+| [gpu-node-2/](gpu-node-2/) | `gpu-node-2` | `Qwen/Qwen2.5-7B-Instruct` | `192.168.86.176` | `10.10.10.2` |
 
 Both servers have an NVIDIA RTX 3090 (24 GiB VRAM), run Linux, and use the `tb` account with a Conda environment named `vllm`. Each serves on port `8000` with a 4,096-token maximum context length.
 
@@ -18,7 +18,7 @@ Both servers have an NVIDIA RTX 3090 (24 GiB VRAM), run Linux, and use the `tb` 
 | `per_tenant_cache/` | A guide and a retry test script (`test_per_tenant_cache_retry.py`) for measuring per-tenant prefix KV-cache hits. |
 | `scripts/gpuwatch.sh` | A live GPU table, similar to `nvidia-smi dmon`, read from `nvidia_gpu_exporter` with only `curl` and `awk`. It defaults to that folder's server. |
 
-**Note:** `gpu-node-2/self-hosted-sample-output.md` and `gpu-node-2/per_tenant_cache/` are copies of the gpu-node-1 (Qwen) versions. They have not yet been re-recorded for Mistral on gpu-node-2.
+**Note:** Both servers now serve `Qwen/Qwen2.5-7B-Instruct`. `gpu-node-2/self-hosted-sample-output.md` is still a copy of the gpu-node-1 output (its requests use `192.168.86.173`) and has not been re-recorded on gpu-node-2.
 
 ## Network
 

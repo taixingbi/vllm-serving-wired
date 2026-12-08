@@ -1,6 +1,6 @@
-# Deploy Mistral-7B-Instruct-v0.3 with vLLM on Linux
+# Deploy Qwen2.5-7B-Instruct with vLLM on Linux
 
-Run an OpenAI-compatible Mistral API server on an NVIDIA GPU (for example, an RTX 3090 with 24 GiB VRAM). These commands assume your Linux account is `tb` and your Conda environment is named `vllm`.
+Run an OpenAI-compatible Qwen API server on an NVIDIA GPU (for example, an RTX 3090 with 24 GiB VRAM). These commands assume your Linux account is `tb` and your Conda environment is named `vllm`.
 
 ## 1. Connect to the GPU server
 
@@ -39,12 +39,12 @@ If the package is not installed, install it **inside that environment**:
 python -m pip install vllm
 ```
 
-## 3. Start Mistral 7B in the background
+## 3. Start Qwen 7B in the background
 
 From the activated `(vllm)` environment:
 
 ```bash
-nohup env CUDA_VISIBLE_DEVICES=0 vllm serve mistralai/Mistral-7B-Instruct-v0.3 \
+nohup env CUDA_VISIBLE_DEVICES=0 vllm serve Qwen/Qwen2.5-7B-Instruct \
   --host 0.0.0.0 \
   --port 8000 \
   --dtype float16 \
@@ -84,7 +84,7 @@ After startup, check the local API:
 curl http://192.168.86.176:8000/v1/models
 ```
 
-A successful response should include `mistralai/Mistral-7B-Instruct-v0.3` in the available models.
+A successful response should include `Qwen/Qwen2.5-7B-Instruct` in the available models.
 
 ## 5. Send a test chat request
 
@@ -92,7 +92,7 @@ A successful response should include `mistralai/Mistral-7B-Instruct-v0.3` in the
 curl http://192.168.86.176:8000/v1/chat/completions \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
     "messages": [
       {"role": "user", "content": "Explain vLLM in one sentence."}
     ],

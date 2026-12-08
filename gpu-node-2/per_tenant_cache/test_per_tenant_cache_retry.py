@@ -12,7 +12,7 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-MODEL = "mistralai/Mistral-7B-Instruct-v0.3"
+MODEL = "Qwen/Qwen2.5-7B-Instruct"
 PROMPTS = {
     "tenant-A": "GPU scheduling and CUDA memory allocation. " * 150,
     "tenant-B": "Molecular biology and protein structures. " * 150,

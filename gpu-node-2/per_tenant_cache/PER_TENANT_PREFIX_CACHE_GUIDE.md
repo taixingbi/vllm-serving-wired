@@ -21,7 +21,7 @@ source ~/miniconda3/etc/profile.d/conda.sh
 conda activate vllm
 
 nohup env CUDA_VISIBLE_DEVICES=0 VLLM_SERVER_DEV_MODE=1 \
-  vllm serve mistralai/Mistral-7B-Instruct-v0.3 \
+  vllm serve Qwen/Qwen2.5-7B-Instruct \
   --host 0.0.0.0 \
   --port 8000 \
   --dtype float16 \
@@ -45,7 +45,7 @@ curl -f http://127.0.0.1:8000/v1/models
 curl -i -X POST http://127.0.0.1:8000/reset_prefix_cache
 ```
 
-Expected: a model entry for Mistral and `HTTP/1.1 200 OK` for the reset endpoint. A 200 status only confirms the reset request was handled; it does not independently prove cache state. **Reset only when there are no active benchmark requests**; resetting affects the entire vLLM instance, not one tenant.
+Expected: a model entry for Qwen and `HTTP/1.1 200 OK` for the reset endpoint. A 200 status only confirms the reset request was handled; it does not independently prove cache state. **Reset only when there are no active benchmark requests**; resetting affects the entire vLLM instance, not one tenant.
 
 ## 2. Run the tested two-tenant smoke test
 
